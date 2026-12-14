@@ -1,0 +1,34 @@
+{
+  "source": "b464bcd22711aad44023cbfd381d612246c22a20749a994dac05566058be29e0",
+  "day": "2026-12-14",
+  "stats": {
+    "overnight_instances": 1021,
+    "invalid_order": 77,
+    "stations": 3236,
+    "trains": 11625,
+    "calls": 101237
+  },
+  "target": "AOH",
+  "node": "v24.19.0",
+  "settings": {
+    "change": 1200,
+    "retry": 600,
+    "maxRides": 3,
+    "maxMiss": 2
+  },
+  "deadlines": 144,
+  "checks": 1397520,
+  "feasible": 222509,
+  "mismatches": 0,
+  "profile_ms": [
+    83.23339999999996,
+    73.78830000000016,
+    71.38629999999966
+  ],
+  "per_deadline_ms": [
+    643.3556000000001,
+    634.1068,
+    643.0620000000004
+  ],
+  "speedup": 8.714958875594084
+}
