@@ -126,6 +126,8 @@ def compile_feed(path, day, credit=None):
 
 def build(data, target):
     app = (ROOT/"web/index.html").read_text(encoding="utf8")
+    app = app.replace("/* style.css */", (ROOT/"web/style.css").read_text(encoding="utf8"))
+    app = app.replace("<!-- landscape.svg -->", (ROOT/"web/landscape.svg").read_text(encoding="utf8"))
     for name in ("solver.js","app.js"):
         app = app.replace("/* "+name+" */", (ROOT/"web"/name).read_text(encoding="utf8"))
     packed = json.dumps(data,ensure_ascii=False,separators=(",",":")).replace("<",r"\u003c")

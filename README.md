@@ -4,11 +4,11 @@
 
 如果今晚 21:00 前要到上海虹桥，且可能在始发站或换乘站错过一次车，从安庆西最迟应该计划坐哪一班？
 
-**[下载离线版 RailMargin.html](https://github.com/wangjiajie265-svg/RailMargin/releases/download/v0.1.0/RailMargin.html)** · [查看版本和校验值](https://github.com/wangjiajie265-svg/RailMargin/releases/tag/v0.1.0) · [自动测试](https://github.com/wangjiajie265-svg/RailMargin/actions)
+**[下载离线版 RailMargin.html](https://github.com/wangjiajie265-svg/RailMargin/releases/download/v0.2.0/RailMargin.html)** · [查看版本和校验值](https://github.com/wangjiajie265-svg/RailMargin/releases/tag/v0.2.0) · [自动测试](https://github.com/wangjiajie265-svg/RailMargin/actions)
 
 下载之后用现代浏览器打开即可。内置 **2026-12-14** 当天的中国铁路时刻表快照，3,236 站、11,625 趟列车、101,237 次停站。无需安装、注册或联网。所有路线计算都在浏览器本地运行。
 
-![余程的离线界面，错过首班后改经合肥南](docs/preview.png)
+![山间列车主题的离线界面，错过首班后改经合肥南](docs/preview.png)
 
 ## 为什么要提前 69 分钟？
 

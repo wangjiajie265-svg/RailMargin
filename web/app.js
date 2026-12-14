@@ -15,6 +15,13 @@
     if (text!==undefined) el.textContent=text;
     parent.append(el);return el;
   };
+  function icon(parent,name) {
+    const svg=document.createElementNS("http://www.w3.org/2000/svg","svg");
+    svg.setAttribute("class","ico");svg.setAttribute("aria-hidden","true");
+    const ref=document.createElementNS(svg.namespaceURI,"use");
+    ref.setAttribute("href","#ic-"+name);
+    svg.append(ref);parent.prepend(svg);
+  }
   const names=new Map(), ids=new Map();
   data.stations.forEach(([s,id],i)=>{
     names.set(s,names.has(s)?-1:i);
@@ -68,41 +75,51 @@
         const train=put(group,"div","train");
         put(train,"b","",s.train);put(train,"small","",last?.missed?"改乘":"乘车");
         for (const [to,t,stop] of [[false,s.dep,s.from],[true,s.arr,s.to]]) {
-          if(to) put(group,"div","line",duration(s.arr-s.dep));
+          if(to) {
+            const line=put(group,"div","line",duration(s.arr-s.dep));
+            icon(line,"train");put(line,"i","endpoints");
+          }
           const place=put(group,"div","place"+(to?" end":""));
           put(place,"b","",time(t));put(place,"span","",label(stop));
         }
       }
       last=s;
     }
+    for(const el of $("legs").querySelectorAll(".wait,.missed"))
+      icon(el,el.classList.contains("wait")?"swap":"repeat");
     const taken=path.steps.filter(s=>!s.missed);
     $("explain").textContent="实际乘坐 "+taken.length+" 趟车　·　"+time(path.arrival)+" 抵达"+label(dest)+
       "　·　从首次计划上车起共 "+duration(path.arrival-plan.departure);
   }
   function draw() {
-    const step=5, lines=[];
-    const X=m=>48+438*m/1439, Y=t=>116-105*t/86400;
+    const X=m=>43+365*m/1439, Y=t=>141-125*t/86400;
+    const lines=['<defs><linearGradient id="wash" x2="0" y2="1"><stop stop-color="#53c69b" stop-opacity=".38"/><stop offset="1" stop-color="#53c69b" stop-opacity=".02"/></linearGradient></defs>'];
     for(let hour=0;hour<=24;hour+=6){
       const x=X(Math.min(1439,hour*60)), y=Y(hour*3600);
-      lines.push('<path d="M48 '+y+'H486" stroke="#e3eaed"/>',
+      lines.push('<path d="M43 '+y+'H408" stroke="#dae5dd" stroke-dasharray="4 4"/>',
         '<text x="0" y="'+(y+4)+'">'+pad(hour)+':00</text>',
-        '<text x="'+x+'" y="137" text-anchor="middle">'+pad(hour)+'</text>');
+        '<text x="'+x+'" y="160" text-anchor="middle">'+pad(hour)+'</text>');
     }
-    for(const mode of [0,k]) {
-      let d="",last=-1;
-      for(let m=0;m<1440;m+=step) {
+    for(const mode of new Set([0,k])) {
+      let d="",last=-1,firstX;
+      for(let m=0;m<1440;m+=5) {
         const p=profile.latest(origin,m*60,mode,rides);
-        if(!p) continue;
-        if(last!==p.departure){
-          d+=(last<0?"M":"H")+X(m)+(last<0?" ":"V")+Y(p.departure);
-          last=p.departure;
-        }
+        if(!p || last===p.departure)continue;
+        if(last<0)firstX=X(m);
+        d+=(last<0?"M":"H")+X(m)+(last<0?" ":"V")+Y(p.departure);
+        last=p.departure;
       }
-      if(d)lines.push('<path d="'+d+'H486" fill="none" stroke="'+(mode===k?"#067561":"#93a7b8")+'" stroke-width="2.5"/>');
+      if(!d) continue;
+      if(mode===k) lines.push('<path d="'+d+'H408V141H'+firstX+'Z" fill="url(#wash)"/>');
+      lines.push('<path d="'+d+'H408" fill="none" stroke="'+(mode===k?"#087565":"#9cb1ae")+'" stroke-width="2.6" stroke-linejoin="round"/>');
     }
     const x=X(deadline/60);
-    lines.push('<path d="M'+x+' 5V119" stroke="#ce5c26" stroke-dasharray="4 4"/>');
-    if(plan)lines.push('<circle cx="'+x+'" cy="'+Y(plan.departure)+'" r="5.5" fill="#ce5c26" stroke="white" stroke-width="2"/>');
+    lines.push('<path d="M'+x+' 10V141" stroke="#d56931" stroke-width="1.5" stroke-dasharray="3 3"/>');
+    if(plan) {
+      const y=Y(plan.departure);
+      lines.push('<circle cx="'+x+'" cy="'+y+'" r="10" fill="#f28842" opacity=".2"/>',
+        '<circle cx="'+x+'" cy="'+y+'" r="5.4" fill="#ed742d" stroke="white" stroke-width="2"/>');
+    }
     $("plot").innerHTML=lines.join("");
     $("limit").textContent="截至 "+time(deadline)+"　·　曲线每 5 分钟采样";
   }
@@ -138,6 +155,8 @@
     draw();
     $("route").hidden=!plan;
     $("empty").hidden=!!plan;
+    $("proof").parentElement.hidden=!plan;
+    $("planTitle").hidden=!plan;
     if(!plan) {
       $("empty").textContent="从当天 00:00 开始查找，在当前条件下没有覆盖全部指定情形的方案。";
       return;
@@ -154,8 +173,10 @@
     } else why="排除 "+time(plan.departure)+" 及之前的车次后，"+
       (next?"即使选择最优后续方案，也要把抵达期限放宽到 "+time(next.worst)+"，比设定时间晚 "+duration(next.worst-deadline)+"。":
         "当天已没有能覆盖所选情形的方案。");
-    $("proof").textContent="为什么不能再晚？"+why;
-    $("planTitle").textContent="行程预案　·　"+plan.paths.length+" 种情形";
+    $("proof").replaceChildren();
+    put($("proof"),"strong","","为什么不能再晚？");
+    $("proof").append(why);
+    $("planTitle").textContent=plan.paths.length+" 种情形";
     $("detail").textContent="换乘至少 "+duration(change)+"　·　错过后至少等 "+duration(retry);
     $("choices").replaceChildren();
     plan.paths.forEach((path,i)=>{
@@ -169,7 +190,7 @@
       if(plan.paths.length>1 && path.arrival===plan.worst) put(t,"span","late","最迟");
       b.onclick=()=>show(i);
     });
-    $("choices").scrollTop=0;show(0);
+    $("choices").scrollTop=0;$("choices").scrollLeft=0;show(0);
   }
   function refresh() {
     origin=resolve("from");dest=resolve("to");
@@ -184,7 +205,7 @@
   $("scrub").oninput=()=>{$("deadline").value=time(+$("scrub").value*60);refresh()};
   $("plot").onclick=e=>{
     const rect=$("plot").getBoundingClientRect();
-    $("scrub").value=Math.round(((e.clientX-rect.left)*500/rect.width-48)*1439/438);
+    $("scrub").value=Math.round(((e.clientX-rect.left)*420/rect.width-43)*1439/365);
     $("scrub").oninput();
   };
   $("swap").onclick=()=>{const a=$("from"),b=$("to");[a.value,b.value]=[b.value,a.value];refresh()};

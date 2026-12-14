@@ -1,0 +1,127 @@
+<svg class="landscape" viewBox="0 0 900 320" preserveAspectRatio="xMaxYMid slice" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#77c9c2"/><stop offset=".28" stop-color="#c4e3cd"/>
+      <stop offset=".56" stop-color="#ffe3a2"/><stop offset="1" stop-color="#ffb669"/>
+    </linearGradient>
+    <linearGradient id="steel" x2=".08" y2="1">
+      <stop stop-color="#869ea3"/><stop offset=".21" stop-color="#ecf3e5"/><stop offset=".43" stop-color="#fff7d8"/>
+      <stop offset=".72" stop-color="#fff8eb"/><stop offset="1" stop-color="#8db5b9"/>
+    </linearGradient>
+    <linearGradient id="mountain" x2="0" y2="1"><stop stop-color="#397d75"/><stop offset="1" stop-color="#80b6a1"/></linearGradient>
+    <linearGradient id="water" x2="0" y2="1"><stop stop-color="#acc9af"/><stop offset=".72" stop-color="#fdd996"/><stop offset="1" stop-color="#276c6c"/></linearGradient>
+    <linearGradient id="shade"><stop stop-color="#0c3537"/><stop stop-color="#0c3537" offset=".08"/><stop stop-color="#0c3537" stop-opacity=".87" offset=".21"/><stop stop-color="#0c3537" stop-opacity=".2" offset=".38"/><stop stop-color="#0c3537" stop-opacity="0" offset=".52"/></linearGradient>
+    <linearGradient id="glass"><stop stop-color="#112e3a"/><stop offset=".58" stop-color="#305762"/><stop offset="1" stop-color="#12343d"/></linearGradient>
+    <radialGradient id="glow"><stop stop-color="#fff9cb"/><stop offset="1" stop-color="#ffe48e" stop-opacity="0"/></radialGradient>
+    <pattern id="grain" width="86" height="86" patternUnits="userSpaceOnUse">
+      <filter id="paper"><feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="3" stitchTiles="stitch"/></filter>
+      <path filter="url(#paper)" d="M0 0H86V86H0Z" opacity=".7"/>
+    </pattern>
+    <g id="pine"><path d="M0 0L-3 -1 -3 -18 -19 -11 -14 -17 -22 -16 -9 -29 -18 -24 -10 -38 -14 -34 -5 -49 -10 -46 -4 -59 -6 -57 0 -79 6 -55 4 -57 10 -45 6 -46 14 -32 8 -35 19 -24 10 -25 22 -14 13 -15 17 -10 3 -16 3 -1Z"/></g>
+    <g id="pole" fill="none" stroke="currentColor">
+      <path stroke-width="3" d="M0 0V-112M-5 0V-111"/>
+      <path stroke-width="1.5" d="M-41 -76H19L0 -63M-40 -76L-4 -101L17 -76M-5 -109L0 -100 -5 -90 0 -82 -5 -71 0 -60 -5 -50 0 -40 -5 -30 0 -20 -5 -10"/>
+      <path stroke-width="3" d="M-45 -78H-36M-31 -74V-67M-35 -67H-21M-8 -110H5M0 -79H10"/>
+    </g>
+    <g id="birds" fill="none" stroke="#234f52" stroke-width="1.65" stroke-linecap="round"><path d="M0 0q6 -1 9 4q3 -7 13 -7M28 14q5 0 8 3q3 -6 9 -6M-17 18q4 -1 7 2q2 -4 6 -4"/></g>
+  </defs>
+  <path fill="url(#sky)" d="M0 0H900V320H0Z"/>
+  <circle cx="602" cy="95" r="156" fill="url(#glow)"/>
+  <circle cx="602" cy="95" r="59" fill="#ff8948"/>
+  <g fill="#fff3cd" opacity=".86">
+    <path d="M297 80q39 -9 65 -6q8 -5 30 -5q26 -15 51 -2q24 -1 36 7l69 3 -110 2 -9 3Z"/>
+    <path d="M397 90l60 -3 23 1 56 -1 29 3h-85l-7 2Z"/>
+    <path d="M614 65l61 -3 15 -4 28 1q23 -13 45 -2l37 2 20 5 -103 1 -33 3Z"/>
+    <path d="M500 106h82l-53 3h-81zM639 37l29 -3h39l21 2zM265 43l84 -4 39 4zM823 22l47 -4 43 1v2z"/>
+  </g>
+  <use href="#birds" transform="translate(480 45) scale(.9)"/>
+  <use href="#birds" transform="translate(389 96) scale(.48)"/>
+  <path fill="#9eb9a9" d="M0 192L167 108 283 136 365 92 396 109 419 110 449 130 510 151 581 126 604 131 655 101 683 109 732 80 769 93 801 80 839 101 900 65V244H0Z"/>
+  <path fill="#7eaa98" d="M230 99L318 134 339 127 419 146 448 159 482 152 535 164 623 141 648 149 693 123 746 96 768 101 811 62 848 86 881 75 900 83V238H216Z"/>
+  <path fill="#618f83" d="M562 174L650 148 684 143 727 120 753 118 792 91 808 88 851 56 873 59 909 34V225H562Z"/>
+  <path fill="url(#mountain)" d="M0 84L162 46 225 62 277 87 300 77 331 105 353 107 394 133 426 143 447 155 479 161 528 184 618 186 692 151 724 138 795 121 864 75 897 70 916 66V217H0Z"/>
+  <path fill="#418075" d="M0 103L171 97 241 121 284 109 321 120 368 155 408 165 436 181 494 194H0Z"/>
+  <path fill="#538f81" d="M500 188q64 -1 116 -10l39 -8 37 -14 50 -9 51 -28 57 -11 54 -15v109H500Z"/>
+  <path fill="url(#water)" d="M0 191H900V320H0Z"/>
+  <path fill="#f6e8ad" d="M574 192h78l-4 1h-51l51 3 -65 1 15 4 -81 1 39 -3 -26 -1 70 -3 -52 -1z"/>
+  <path fill="#e8f4cc" opacity=".8" d="M448 204h105l-77 2zM496 210h44l-77 2zM362 224h110l-40 2zM648 199h121l-92 2z"/>
+  <path fill="#175859" d="M0 54L139 49 226 91 251 123 309 138 343 178 398 194 433 199 459 201 337 204 299 212H0Z"/>
+  <path fill="#256862" d="M900 73L853 91 787 130 742 144 714 165 670 174 648 186 618 191H900Z"/>
+  <g fill="#245d57">
+    <use href="#pine" transform="translate(804 141) scale(.46)"/><use href="#pine" transform="translate(818 132) scale(.6)"/>
+    <use href="#pine" transform="translate(829 120) scale(.37)"/><use href="#pine" transform="translate(839 116) scale(.27)"/>
+    <use href="#pine" transform="translate(851 114) scale(.5)"/><use href="#pine" transform="translate(871 95) scale(.63)"/>
+    <use href="#pine" transform="translate(886 87) scale(.4)"/>
+  </g>
+  <g fill="#337369" stroke="#447065" stroke-width="1">
+    <path d="M457 192v-7h12v7m8 0v-10h15v10m12 0v-7h15v7m6 0v-10h12v10m24 0v-7h27v7"/>
+    <path fill="#f6ce93" d="M451 185l11 -5 11 5zm22 -3 10 -7 16 7zm28 3 13 -5 10 5zm20 -3 10 -5 9 5zm36 3 13 -6 21 6z"/>
+  </g>
+  <g fill="none" stroke="#234747" stroke-width="1.1" opacity=".85">
+    <path d="M340 -14Q440 70 575 78Q681 104 759 92Q834 101 878 92L943 100M320 26Q467 76 575 92Q661 105 759 107L877 109L940 110"/>
+    <path d="M400 4V48M459 35V65M531 68V84M628 89V98M685 96V104M724 95V106M822 97V108"/>
+  </g>
+  <g color="#354f49">
+    <use href="#pole" transform="translate(581 203) scale(1.16)"/>
+    <use href="#pole" transform="translate(765 170) scale(.92)"/>
+    <use href="#pole" transform="translate(884 151) scale(.76)"/>
+  </g>
+  <!-- Bridge in two-point perspective -->
+  <path fill="#21474c" d="M92 321L923 147V172L145 363Z"/>
+  <path fill="#102e37" d="M194 320L921 155V168L270 339Z"/>
+  <path fill="#487878" d="M184 320L928 164V174L224 342Z"/>
+  <path fill="#183e45" d="M528 254l31 -8 13 23 3 51h-43l-4 -45 -21 -17zM729 210l23 -5 10 12 -9 103h-31l10 -94 -16 -15zM862 182l16 -5 10 12 -16 115 -23 -1 16 -105 -11 -11z"/>
+  <path fill="#709486" d="M550 254l23 -5 -4 13 -6 59h-14l3 -56zM747 209l14 -4 -4 12 -11 103h-13l12 -99zM886 178l10 -2 -5 13 -16 123h-10l16 -120z"/>
+  <path stroke="#ffc57c" stroke-width="2.5" d="M202 307L909 152"/>
+  <!-- Streamlined train. The warm roof, dark cabin and sill follow different vanishing lines. -->
+  <path d="M347 260Q326 259 341 239Q366 211 419 174Q456 146 487 139Q508 132 558 126L917 94V151L400 264Z" fill="url(#steel)" stroke="#395760" stroke-width="1"/>
+  <path fill="#3e6971" d="M348 259Q338 262 369 255L910 139V154L401 266Q353 266 348 259Z"/>
+  <path fill="#102f3a" d="M381 258L906 146V156L438 256L416 257L407 265L372 266Z"/>
+  <path fill="#ff6b30" d="M337 248Q355 251 433 232L920 132V138L435 240Q344 258 337 251Z"/>
+  <path fill="#ffc675" d="M339 251Q351 255 426 239L914 137V140L403 249Q343 261 339 251Z"/>
+  <path fill="#fffced" d="M342 239Q394 181 461 150Q488 134 572 124L919 93V97L536 136Q488 140 460 159Q417 170 342 239Z"/>
+  <path fill="url(#glass)" d="M394 197Q449 148 488 145Q501 145 506 153L521 170Q499 178 478 181L438 189Q417 192 394 197Z"/>
+  <path fill="#0a2831" d="M394 197Q449 148 485 146L446 188Z"/>
+  <path fill="#71a3ad" opacity=".75" d="M402 191Q448 157 470 154L442 184Z"/>
+  <path fill="#8bbbc1" d="M455 185L491 150Q496 150 498 154L470 182Z"/>
+  <path d="M480 149L443 189M405 191L441 181" stroke="#1a4046" stroke-width="2"/>
+  <path fill="#12343d" d="M414 209Q420 204 450 201L474 197Q457 213 414 216Q410 214 414 209Z"/>
+  <path fill="#fff4ba" d="M421 210L461 202Q447 209 420 213Z"/>
+  <path fill="#214455" d="M346 236l21 -16 -7 11 -14 7z"/>
+  <path fill="#fff6d9" d="M347 236l12 -10 -2 6z"/>
+  <path fill="#437279" d="M353 242Q420 227 446 215Q428 229 353 244Z"/>
+  <path fill="#153946" d="M534 155L553 145L561 171L537 175Z"/>
+  <path fill="#f77737" d="M486 196l21 -7 26 -2 -12 4 -27 5 -10 5z"/>
+  <g stroke="#588184" fill="none">
+    <path d="M564 132L580 130L594 202L576 206Z M705 118L717 117L726 175L714 178Z"/>
+    <path d="M747 114L757 113L765 167L755 169ZM846 104L852 103L858 149L852 150Z"/>
+  </g>
+  <path fill="#102f38" d="M583 145L703 129L708 151L588 171Z M761 122L843 111L845 129L764 142Z M870 109L906 104V118L872 124Z"/>
+  <path fill="#294e5a" d="M568 147L579 146L583 168L572 170ZM710 128L716 127L719 148L713 149ZM751 124L757 123L759 141L753 142Z"/>
+  <g stroke="#b6cec6" stroke-width="4">
+    <path d="M605 140l6 31M628 137l6 30M650 135l5 29M670 132l5 28M687 129l5 28M776 119l4 26M793 114l4 26M808 112l4 25M823 109l3 25M835 107l3 24M882 105l3 22M894 102l3 22"/>
+  </g>
+  <path d="M728 111l7 68M862 99l6 54" stroke="#204650" stroke-width="6"/>
+  <path d="M730 113l8 64M864 99l6 54" stroke="#739699" stroke-width="1.6"/>
+  <path fill="#406571" d="M595 124l4 -7 38 -4 4 6zM798 106l3 -5 23 -3 5 6Z"/>
+  <path d="M638 119l25 -15 -19 -4m-5 -1 14 -1" stroke="#294752" stroke-width="2" fill="none"/>
+  <g fill="#153f41">
+    <path d="M0 175L130 165 240 186 316 250 390 303 569 326H0Z"/>
+    <path d="M594 320L709 288 785 281 860 242 914 235V320Z"/>
+    <use href="#pine" transform="translate(310 278) scale(1.15)"/><use href="#pine" transform="translate(335 298) scale(.8)"/>
+    <use href="#pine" transform="translate(851 293) scale(1.45)"/><use href="#pine" transform="translate(791 305) scale(1.05)"/>
+    <use href="#pine" transform="translate(875 286) scale(1.1)"/><use href="#pine" transform="translate(829 309) scale(.98)"/>
+    <use href="#pine" transform="translate(692 318) scale(.7)"/><use href="#pine" transform="translate(724 333) scale(.8)"/>
+    <use href="#pine" transform="translate(759 330) scale(.88)"/>
+  </g>
+  <g fill="#0b3035">
+    <path d="M0 240Q247 226 374 323H0ZM740 320L861 282 900 272V320Z"/>
+    <use href="#pine" transform="translate(893 303) scale(1.67)"/>
+    <use href="#pine" transform="translate(809 333) scale(1.2)"/>
+    <use href="#pine" transform="translate(263 266) scale(1.75)"/>
+    <use href="#pine" transform="translate(348 327) scale(.91)"/>
+    <use href="#pine" transform="translate(429 342) scale(.68)"/>
+  </g>
+  <path fill="url(#grain)" opacity=".17" d="M0 0H900V320H0Z"/>
+  <path fill="url(#shade)" d="M0 0H900V320H0Z"/>
+</svg>
